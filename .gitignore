@@ -1,0 +1,4 @@
+radar_trigger
+*.o
+*.out
+*.log
