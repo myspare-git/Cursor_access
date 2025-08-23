@@ -1,0 +1,4 @@
+[backend.basic_station]
+tls_cert="/etc/chirpstack-gateway-bridge/certs/basicstation.pem"
+tls_key="/etc/chirpstack-gateway-bridge/certs/basicstation-key.pem"
+ca_cert="/etc/chirpstack-gateway-bridge/certs/ca.pem"

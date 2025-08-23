@@ -1,0 +1,9 @@
+[gateway]
+client_cert_lifetime="12months"
+ca_cert="/etc/chirpstack/certs/ca.pem"
+ca_key="/etc/chirpstack/certs/ca-key.pem"
+
+[integration.mqtt.client]
+client_cert_lifetime="12months"
+ca_cert="/etc/chirpstack/certs/ca.pem"
+ca_key="/etc/chirpstack/certs/ca-key.pem"
