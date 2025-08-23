@@ -32,6 +32,7 @@ certs-install:
 	install -m 0600 $(CERTS_DIR)/certs/ca/ca-key.pem runtime/certs/chirpstack/ca-key.pem
 	install -m 0644 $(CERTS_DIR)/certs/chirpstack-gateway-bridge/basicstation/basicstation.pem runtime/certs/gateway-bridge/basicstation.pem
 	install -m 0600 $(CERTS_DIR)/certs/chirpstack-gateway-bridge/basicstation/basicstation-key.pem runtime/certs/gateway-bridge/basicstation-key.pem
+	install -m 0644 $(CERTS_DIR)/certs/ca/ca.pem runtime/certs/gateway-bridge/ca.pem
 	install -m 0644 $(CERTS_DIR)/certs/mqtt-broker/mqtt-broker.pem runtime/certs/mosquitto/mqtt-broker.pem
 	install -m 0600 $(CERTS_DIR)/certs/mqtt-broker/mqtt-broker-key.pem runtime/certs/mosquitto/mqtt-broker-key.pem
 	install -m 0644 $(CERTS_DIR)/certs/ca/ca.pem runtime/certs/mosquitto/ca.pem

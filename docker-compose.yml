@@ -5,10 +5,10 @@ services:
       - "1883:1883"
       - "8883:8883"
     volumes:
+      - ./runtime/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - ./runtime/mosquitto/conf.d:/mosquitto/conf.d:ro
       - ./runtime/mosquitto/acl:/etc/mosquitto/acl:ro
-      - ./infra/chirpstack-certificates/certs/mqtt-broker:/etc/mosquitto/certs:ro
-      - ./infra/chirpstack-certificates/certs/ca:/etc/mosquitto/certs:ro
+      - ./runtime/certs/mosquitto:/etc/mosquitto/certs:ro
 
   chirpstack:
     image: chirpstack/chirpstack:4
@@ -16,7 +16,7 @@ services:
       - mosquitto
     volumes:
       - ./runtime/chirpstack.toml:/etc/chirpstack/chirpstack.toml:ro
-      - ./infra/chirpstack-certificates/certs/ca:/etc/chirpstack/certs:ro
+      - ./runtime/certs/chirpstack:/etc/chirpstack/certs:ro
 
   chirpstack-gateway-bridge:
     image: chirpstack/chirpstack-gateway-bridge:4
@@ -24,5 +24,4 @@ services:
       - chirpstack
     volumes:
       - ./runtime/chirpstack-gateway-bridge.toml:/etc/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml:ro
-      - ./infra/chirpstack-certificates/certs/chirpstack-gateway-bridge/basicstation:/etc/chirpstack-gateway-bridge/certs:ro
-      - ./infra/chirpstack-certificates/certs/ca:/etc/chirpstack-gateway-bridge/certs:ro
+      - ./runtime/certs/gateway-bridge:/etc/chirpstack-gateway-bridge/certs:ro
